@@ -78,7 +78,7 @@ final readonly class NotAbuseFinalUsage implements Expression
             }
         }
 
-        if (empty($interfacesMethods)) {
+        if ([] === $interfacesMethods) {
             return false;
         }
 
@@ -101,7 +101,7 @@ final readonly class NotAbuseFinalUsage implements Expression
                 throw new \RuntimeException('AST is null');
             }
         } catch (Error $e) {
-            throw new \RuntimeException('Parse error: ' . $e->getMessage());
+            throw new \RuntimeException('Parse error: ' . $e->getMessage(), $e->getCode(), $e);
         }
 
         // Récupération de la classe dans l’AST
@@ -154,7 +154,7 @@ final readonly class NotAbuseFinalUsage implements Expression
                     return false;
                 });
 
-                if ($calls) {
+                if ([] !== $calls) {
                     return true;
                 }
             }

@@ -4,7 +4,7 @@ declare(strict_types=1);
 
 namespace Umanit\DevBundle\Rector\Config;
 
-use Rector\CodeQuality\Rector\Class_\InlineConstructorDefaultToPropertyRector;
+use Rector\CodeQuality\Rector\If_\ExplicitNullableObjectInstanceRector;
 use Rector\Config\RectorConfig;
 use Rector\Configuration\RectorConfigBuilder;
 use Rector\Php74\Rector\If_\IfToNullCoalescingAssignRector;
@@ -38,13 +38,12 @@ final class UmanitRectorConfig
 
         return $config
             ->withPhpVersion(PhpVersion::PHP_84)
-            ->withPreparedSets(deadCode: true, instanceOf: true, phpunitCodeQuality: true, symfonyCodeQuality: true)
-            ->withComposerBased(twig: true, doctrine: true, phpunit: true, symfony: true)
+            ->withPreparedSets(deadCode: true, codeQuality: true, phpunitCodeQuality: true, symfonyCodeQuality: true)
+            ->withComposerBased()
             ->withPhpSets(php84: true)
             ->withAttributesSets(all: true)
             ->withImportNames(importShortClasses: false)
             ->withRules([
-                InlineConstructorDefaultToPropertyRector::class,
                 MonologExceptionContextKeyRector::class,
             ])
             ->withConfiguredRule(TypedPropertyFromAssignsRector::class, [
@@ -64,6 +63,8 @@ final class UmanitRectorConfig
                 ContainerGetNameToTypeInTestsRector::class,
                 // Do not force the null coalescing assignment on "isset"/"if null" checks
                 IfToNullCoalescingAssignRector::class,
+                // Do not force usage of "instanceof" instead of "null !=="
+                ExplicitNullableObjectInstanceRector::class,
             ])
         ;
     }
