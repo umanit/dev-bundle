@@ -7,12 +7,23 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.3.4] - 2026-12-02
+
+### Changed
+
+- `UmanitRectorConfig` no longer uses the deprecated `instanceOf` prepared set (no longer applied by Rector) and enables
+  the `codeQuality` one instead, which now includes its rules (`InlineConstructorDefaultToPropertyRector` is therefore
+  no longer registered explicitly)
+- `UmanitRectorConfig` now relies on Rector's automatic detection of the Composer-based sets (`withComposerBased()`)
+  instead of enabling Twig, Doctrine, PHPUnit and Symfony explicitly
+- `UmanitRectorConfig` skips `ExplicitNullableObjectInstanceRector`: do not force `instanceof` instead of `null !==`
+
 ## [3.3.3] - 2026-11-24
 
 ### Removed
 
-- `UmanitRules` no longer includes `NotAbuseFinalUsage` (`UmanitRules::FINAL_USAGE` is removed): it is a rule for bundles
-  and application bases, not for final applications, which add it themselves when relevant
+- `UmanitRules` no longer includes `NotAbuseFinalUsage` (`UmanitRules::FINAL_USAGE` is removed): it is a rule for
+  bundles and application bases, not for final applications, which add it themselves when relevant
 
 ## [3.3.2] - 2026-11-23
 
@@ -208,7 +219,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Initial release
 
-[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.3...HEAD
+[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.4...HEAD
+
+[3.3.4]: https://github.com/umanit/dev-bundle/compare/3.3.3...3.3.4
 
 [3.3.3]: https://github.com/umanit/dev-bundle/compare/3.3.2...3.3.3
 
