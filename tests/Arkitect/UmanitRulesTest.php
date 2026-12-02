@@ -9,7 +9,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(UmanitRules::class)]
-class UmanitRulesTest extends TestCase
+final class UmanitRulesTest extends TestCase
 {
     public function testAllReturnsNamingAndCodebaseRules(): void
     {

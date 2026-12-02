@@ -11,10 +11,14 @@ use Arkitect\Rules\Violation;
 use Arkitect\Rules\ViolationMessage;
 use Arkitect\Rules\Violations;
 use PhpParser\Error;
-use PhpParser\Node;
+use PhpParser\Node\Expr\MethodCall;
+use PhpParser\Node\Expr\Variable;
+use PhpParser\Node\Identifier;
+use PhpParser\Node\Stmt\Class_;
+use PhpParser\Node\Stmt\ClassMethod;
 use PhpParser\NodeFinder;
 use PhpParser\NodeTraverser;
-use PhpParser\NodeVisitor;
+use PhpParser\NodeVisitor\NameResolver;
 use PhpParser\ParserFactory;
 
 final readonly class NotAbuseFinalUsage implements Expression
@@ -89,7 +93,7 @@ final readonly class NotAbuseFinalUsage implements Expression
             throw new \RuntimeException(\sprintf('Cannot read file content of %s', $file));
         }
 
-        $parser = (new ParserFactory())->createForHostVersion();
+        $parser = new ParserFactory()->createForHostVersion();
 
         try {
             $ast = $parser->parse($content);
@@ -103,15 +107,13 @@ final readonly class NotAbuseFinalUsage implements Expression
         // Récupération de la classe dans l’AST
         $finder = new NodeFinder();
         $traverser = new NodeTraverser();
-        $traverser->addVisitor(new NodeVisitor\NameResolver());
+        $traverser->addVisitor(new NameResolver());
         $ast = $traverser->traverse($ast);
 
-        /** @var Node\Stmt\Class_|null $classNode */
-        $classNode = $finder->findFirst($ast, static function ($node) use ($className) {
-            return $node instanceof Node\Stmt\Class_
-                && isset($node->namespacedName)
-                && $className === $node->namespacedName->toString();
-        });
+        /** @var Class_|null $classNode */
+        $classNode = $finder->findFirst($ast, static fn($node) => $node instanceof Class_
+            && isset($node->namespacedName)
+            && $className === $node->namespacedName->toString());
 
         if (null === $classNode) {
             throw new \RuntimeException(\sprintf('Class %s not found in file %s', $className, $file));
@@ -121,12 +123,10 @@ final readonly class NotAbuseFinalUsage implements Expression
         foreach ($interfacesMethods as $methods) {
             foreach ($methods as $caller) {
                 // Trouve la méthode appelante dans la classe
-                /** @var Node\Stmt\ClassMethod|null $methodNode */
-                $methodNode = $finder->findFirst([$classNode], static function ($node) use ($caller) {
-                    return $node instanceof Node\Stmt\ClassMethod
-                        && $node->isPublic()
-                        && $caller === $node->name->toString();
-                });
+                /** @var ClassMethod|null $methodNode */
+                $methodNode = $finder->findFirst([$classNode], static fn($node) => $node instanceof ClassMethod
+                    && $node->isPublic()
+                    && $caller === $node->name->toString());
 
                 if (!$methodNode) {
                     continue;
@@ -134,7 +134,7 @@ final readonly class NotAbuseFinalUsage implements Expression
 
                 // Cherche un appel à $this->callee() où callee ≠ caller et callee ∈ methods
                 $calls = $finder->find($methodNode->stmts ?? [], static function ($node) use ($methods, $caller) {
-                    if (!$node instanceof Node\Expr\MethodCall) {
+                    if (!$node instanceof MethodCall) {
                         return false;
                     }
 
@@ -142,9 +142,9 @@ final readonly class NotAbuseFinalUsage implements Expression
                     $name = $node->name;
 
                     if (
-                        $var instanceof Node\Expr\Variable
+                        $var instanceof Variable
                         && 'this' === $var->name
-                        && $name instanceof Node\Identifier
+                        && $name instanceof Identifier
                     ) {
                         $callee = $name->toString();
 

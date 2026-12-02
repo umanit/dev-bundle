@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(TestEventDispatcher::class)]
-class TestEventDispatcherTest extends TestCase
+final class TestEventDispatcherTest extends TestCase
 {
     private TestEventDispatcher $dispatcher;
 

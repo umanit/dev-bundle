@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 use TwigCsFixer\Rules\File\FileExtensionRule;
 
 #[CoversClass(ConfigFactory::class)]
-class ConfigFactoryTest extends TestCase
+final class ConfigFactoryTest extends TestCase
 {
     public function testCreateRegistersTheFileExtensionRule(): void
     {

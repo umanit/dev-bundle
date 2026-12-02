@@ -9,7 +9,7 @@ use PHPUnit\Framework\TestCase;
 use Rector\Configuration\RectorConfigBuilder;
 
 #[CoversClass(UmanitRectorConfig::class)]
-class UmanitRectorConfigTest extends TestCase
+final class UmanitRectorConfigTest extends TestCase
 {
     public function testConfigureReturnsARectorConfigBuilder(): void
     {

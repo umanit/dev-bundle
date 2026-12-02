@@ -6,16 +6,18 @@ namespace Umanit\DevBundle\PHPStan\Rules;
 
 use PhpParser\Node;
 use PhpParser\Node\Expr\FuncCall;
+use PhpParser\Node\Name;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
+use PHPStan\ShouldNotHappenException;
 
 /**
  * @implements Rule<FuncCall>
  */
 class EnsureFunctionBackslashRule implements Rule
 {
-    private const OPTIMIZED_FUNCTIONS = [
+    private const array OPTIMIZED_FUNCTIONS = [
         'array_key_exists',
         'array_slice',
         'assert',
@@ -69,10 +71,12 @@ class EnsureFunctionBackslashRule implements Rule
 
     /**
      * @param FuncCall $node
+     *
+     * @throws ShouldNotHappenException
      */
     public function processNode(Node $node, Scope $scope): array
     {
-        if (!$node->name instanceof Node\Name) {
+        if (!$node->name instanceof Name) {
             return [];
         }
 

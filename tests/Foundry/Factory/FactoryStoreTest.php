@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(FactoryStore::class)]
-class FactoryStoreTest extends TestCase
+final class FactoryStoreTest extends TestCase
 {
     protected function tearDown(): void
     {

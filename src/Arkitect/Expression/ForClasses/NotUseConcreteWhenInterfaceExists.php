@@ -12,9 +12,16 @@ use Arkitect\Rules\ViolationMessage;
 use Arkitect\Rules\Violations;
 use PhpParser\Error;
 use PhpParser\Node;
+use PhpParser\Node\IntersectionType;
+use PhpParser\Node\Name\FullyQualified;
+use PhpParser\Node\NullableType;
+use PhpParser\Node\Stmt\ClassLike;
+use PhpParser\Node\Stmt\ClassMethod;
+use PhpParser\Node\Stmt\Property;
+use PhpParser\Node\UnionType;
 use PhpParser\NodeFinder;
 use PhpParser\NodeTraverser;
-use PhpParser\NodeVisitor;
+use PhpParser\NodeVisitor\NameResolver;
 use PhpParser\ParserFactory;
 
 /**
@@ -47,7 +54,7 @@ final readonly class NotUseConcreteWhenInterfaceExists implements Expression
             return;
         }
 
-        $absolutePath = (new \ReflectionClass($theClass->getFQCN()))->getFileName();
+        $absolutePath = new \ReflectionClass($theClass->getFQCN())->getFileName();
         if (false === $absolutePath) {
             return;
         }
@@ -72,7 +79,7 @@ final readonly class NotUseConcreteWhenInterfaceExists implements Expression
             $ownInterfaces = array_diff($reflection->getInterfaceNames(), $parentInterfaces);
 
             $relevantInterfaces = array_values(
-                array_filter($ownInterfaces, fn(string $interface): bool => $this->isTargetedNamespace($interface)),
+                array_filter($ownInterfaces, $this->isTargetedNamespace(...)),
             );
 
             if ([] === $relevantInterfaces) {
@@ -103,13 +110,7 @@ final readonly class NotUseConcreteWhenInterfaceExists implements Expression
             return true;
         }
 
-        foreach ($this->targetNamespacePrefixes as $prefix) {
-            if (\str_starts_with($fqcn, $prefix)) {
-                return true;
-            }
-        }
-
-        return false;
+        return array_any($this->targetNamespacePrefixes, static fn($prefix) => \str_starts_with($fqcn, $prefix));
     }
 
     /**
@@ -125,7 +126,7 @@ final readonly class NotUseConcreteWhenInterfaceExists implements Expression
             return [];
         }
 
-        $parser = (new ParserFactory())->createForHostVersion();
+        $parser = new ParserFactory()->createForHostVersion();
 
         try {
             $ast = $parser->parse($content);
@@ -137,18 +138,18 @@ final readonly class NotUseConcreteWhenInterfaceExists implements Expression
         }
 
         $traverser = new NodeTraverser();
-        $traverser->addVisitor(new NodeVisitor\NameResolver());
+        $traverser->addVisitor(new NameResolver());
         $ast = $traverser->traverse($ast);
 
         $result = [];
 
-        foreach ((new NodeFinder())->findInstanceOf($ast, Node\Stmt\ClassLike::class) as $classNode) {
+        foreach (new NodeFinder()->findInstanceOf($ast, ClassLike::class) as $classNode) {
             foreach ($classNode->stmts as $stmt) {
-                if ($stmt instanceof Node\Stmt\Property && null !== $stmt->type) {
+                if ($stmt instanceof Property && null !== $stmt->type) {
                     $this->extractTypeNames($stmt->type, $result);
                 }
 
-                if ($stmt instanceof Node\Stmt\ClassMethod) {
+                if ($stmt instanceof ClassMethod) {
                     foreach ($stmt->params as $param) {
                         if (null !== $param->type) {
                             $this->extractTypeNames($param->type, $result);
@@ -170,19 +171,19 @@ final readonly class NotUseConcreteWhenInterfaceExists implements Expression
      */
     private function extractTypeNames(Node $typeNode, array &$result): void
     {
-        if ($typeNode instanceof Node\Name\FullyQualified) {
+        if ($typeNode instanceof FullyQualified) {
             $result[] = ['fqcn' => $typeNode->toString(), 'line' => $typeNode->getStartLine()];
 
             return;
         }
 
-        if ($typeNode instanceof Node\NullableType) {
+        if ($typeNode instanceof NullableType) {
             $this->extractTypeNames($typeNode->type, $result);
 
             return;
         }
 
-        if ($typeNode instanceof Node\UnionType || $typeNode instanceof Node\IntersectionType) {
+        if ($typeNode instanceof UnionType || $typeNode instanceof IntersectionType) {
             foreach ($typeNode->types as $type) {
                 $this->extractTypeNames($type, $result);
             }

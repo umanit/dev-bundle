@@ -8,7 +8,7 @@ use PHPUnit\Framework\Attributes\CoversClass;
 use PHPUnit\Framework\TestCase;
 
 #[CoversClass(TestUtils::class)]
-class TestUtilsTest extends TestCase
+final class TestUtilsTest extends TestCase
 {
     public function testSetId(): void
     {
@@ -21,8 +21,8 @@ class TestUtilsTest extends TestCase
             }
         };
 
-        $this->assertEquals(0, $object->getId());
+        $this->assertSame(0, $object->getId());
         TestUtils::setId($object, 123);
-        $this->assertEquals(123, $object->getId());
+        $this->assertSame(123, $object->getId());
     }
 }

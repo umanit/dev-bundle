@@ -7,9 +7,11 @@ namespace Umanit\DevBundle\PHPStan\Rules;
 use Doctrine\ORM\QueryBuilder;
 use PhpParser\Node;
 use PhpParser\Node\Expr\MethodCall;
+use PhpParser\Node\Identifier;
 use PHPStan\Analyser\Scope;
 use PHPStan\Rules\Rule;
 use PHPStan\Rules\RuleErrorBuilder;
+use PHPStan\ShouldNotHappenException;
 
 /**
  * @implements Rule<MethodCall>
@@ -23,11 +25,13 @@ class NoWhereOnQueryBuilderRule implements Rule
 
     /**
      * @param MethodCall $node
+     *
+     * @throws ShouldNotHappenException
      */
     public function processNode(Node $node, Scope $scope): array
     {
         // Vérifie si l'appel est `->where()`
-        if (!$node->name instanceof Node\Identifier || 'where' !== $node->name->name) {
+        if (!$node->name instanceof Identifier || 'where' !== $node->name->name) {
             return [];
         }
 
