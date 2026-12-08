@@ -7,6 +7,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.3.6] - 2026-12-08
+
+### Added
+
+- Support for PHPArkitect 1.3
+
 ## [3.3.5] - 2026-12-08
 
 ### Added
@@ -226,7 +232,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Initial release
 
-[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.5...HEAD
+[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.6...HEAD
+
+[3.3.5]: https://github.com/umanit/dev-bundle/compare/3.3.5...3.3.6
 
 [3.3.5]: https://github.com/umanit/dev-bundle/compare/3.3.4...3.3.5
 
