@@ -7,6 +7,13 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.3.5] - 2026-12-08
+
+### Added
+
+- Support for PHPUnit 13
+- Support for Symfony 8.2
+
 ## [3.3.4] - 2026-12-02
 
 ### Changed
@@ -219,7 +226,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Initial release
 
-[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.4...HEAD
+[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.5...HEAD
+
+[3.3.5]: https://github.com/umanit/dev-bundle/compare/3.3.4...3.3.5
 
 [3.3.4]: https://github.com/umanit/dev-bundle/compare/3.3.3...3.3.4
 
