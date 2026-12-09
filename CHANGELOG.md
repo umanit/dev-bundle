@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.3.7] - 2026-12-09
+
 ### Changed
 
 - The shared PHP_CodeSniffer ruleset now enforces the alignment of `=>` in multiline arrays
@@ -239,7 +241,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Initial release
 
-[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.6...HEAD
+[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.7...HEAD
+
+[3.3.7]: https://github.com/umanit/dev-bundle/compare/3.3.6...3.3.7
 
 [3.3.6]: https://github.com/umanit/dev-bundle/compare/3.3.5...3.3.6
 
