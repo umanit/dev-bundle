@@ -18,6 +18,24 @@
 
     <rule ref="UmanITCodingStandard" />
 
+    <!-- Alignment of "=>" in multiline arrays (the trailing comma is handled by Slevomat, see below) -->
+    <rule ref="Squiz.Arrays.ArrayDeclaration">
+        <exclude name="Squiz.Arrays.ArrayDeclaration.NoKeySpecified" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.KeySpecified" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.ValueNoNewline" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.SingleLineNotAllowed" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.CloseBraceNotAligned" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.KeyNotAligned" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.ValueNotAligned" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.CloseBraceNewLine" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.NotLowerCase" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.MultiLineNotAllowed" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.NoComma" />
+        <exclude name="Squiz.Arrays.ArrayDeclaration.NoCommaAfterLast" />
+    </rule>
+
+    <rule ref="SlevomatCodingStandard.Arrays.TrailingArrayComma" />
+
     <!-- Files generated or managed by Symfony, and tooling -->
     <exclude-pattern>config/(bundles|preload|reference).php</exclude-pattern>
     <exclude-pattern>mate/</exclude-pattern>

@@ -7,6 +7,13 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Changed
+
+- The shared PHP_CodeSniffer ruleset now enforces the alignment of `=>` in multiline arrays
+  (`Squiz.Arrays.ArrayDeclaration.DoubleArrowNotAligned`) and their trailing comma
+  (`SlevomatCodingStandard.Arrays.TrailingArrayComma`, which handles heredoc/nowdoc values correctly, unlike
+  `Squiz.Arrays.ArrayDeclaration.NoComma`); `phpcbf` fixes both
+
 ## [3.3.6] - 2026-12-08
 
 ### Added
@@ -234,7 +241,7 @@ Initial release
 
 [Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.6...HEAD
 
-[3.3.5]: https://github.com/umanit/dev-bundle/compare/3.3.5...3.3.6
+[3.3.6]: https://github.com/umanit/dev-bundle/compare/3.3.5...3.3.6
 
 [3.3.5]: https://github.com/umanit/dev-bundle/compare/3.3.4...3.3.5
 
