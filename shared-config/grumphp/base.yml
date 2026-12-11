@@ -36,6 +36,9 @@ grumphp:
         phpcs:
             standard: [phpcs.xml.dist]
             report_width: 120
+            # Same files as the ruleset's exclude-pattern: otherwise a commit touching only them fails
+            # with "No files were checked".
+            ignore_patterns: ['/^config\/(bundles|preload|reference)\.php$/']
         phparkitect: ~
         phpunit: ~
         rector: ~

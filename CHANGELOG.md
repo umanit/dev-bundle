@@ -7,6 +7,12 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+### Fixed
+
+- The shared GrumPHP `phpcs` task now ignores `config/bundles.php`, `config/preload.php` and `config/reference.php`,
+  matching the ruleset's `exclude-pattern`: a commit touching only these files no longer fails with
+  "No files were checked"
+
 ## [3.3.7] - 2026-12-09
 
 ### Changed
