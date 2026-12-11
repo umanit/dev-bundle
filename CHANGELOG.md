@@ -7,6 +7,8 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
 
+## [3.3.8] - 2026-12-11
+
 ### Fixed
 
 - The shared GrumPHP `phpcs` task now ignores `config/bundles.php`, `config/preload.php` and `config/reference.php`,
@@ -247,7 +249,9 @@ to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Initial release
 
-[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.7...HEAD
+[Unreleased]: https://github.com/umanit/dev-bundle/compare/3.3.8...HEAD
+
+[3.3.8]: https://github.com/umanit/dev-bundle/compare/3.3.7...3.3.8
 
 [3.3.7]: https://github.com/umanit/dev-bundle/compare/3.3.6...3.3.7
 
